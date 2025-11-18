@@ -11,6 +11,9 @@ mod twilio_alerts;
 
 #[tokio::main]
 async fn main() {
+    // Initialize env_logger for RUST_LOG support
+    env_logger::init();
+
     // Load environment variables from .env file
     dotenv::dotenv().ok();
 

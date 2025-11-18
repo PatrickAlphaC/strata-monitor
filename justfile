@@ -22,6 +22,14 @@ start: db
 dev: db
     cargo run -- --indexer
 
+# Development mode with debug logging
+dev-debug: db
+    RUST_LOG=debug cargo run -- --indexer
+
+# Development mode with trace logging (very verbose, shows RPC calls)
+dev-trace: db
+    RUST_LOG=trace cargo run -- --indexer
+
 # Stop all services
 stop:
     docker compose down
