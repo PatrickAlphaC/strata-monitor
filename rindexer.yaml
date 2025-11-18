@@ -1,0 +1,27 @@
+name: strata
+description: Monitor TimelockController events and send SMS alerts
+project_type: rust
+config: {}
+timestamps: null
+networks:
+- name: ethereum
+  chain_id: 1
+  rpc: ${MAINNET_RPC_URL}
+  block_poll_frequency: optimized
+storage:
+  postgres:
+    enabled: true
+native_transfers:
+  enabled: false
+contracts:
+- name: TimelockController
+  details:
+  - network: ethereum
+    address: ${TIMELOCK_CONTRACT_ADDRESS}
+    # start_block: ${START_BLOCK} # no start block means live
+    # No end_block means it will index from START_BLOCK and continue live
+  abi: ./abis/TimelockController.abi.json
+  include_events:
+  - name: CallScheduled
+  - name: MinDelayChange
+

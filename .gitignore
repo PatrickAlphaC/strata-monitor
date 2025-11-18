@@ -1,0 +1,32 @@
+.rindexer
+generated_csv/**/*.txt
+
+# Environment variables
+.env
+.env.local
+
+# Rust
+target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database
+*.sql
+*.db
+
+# Backup files
+backup*.sql
